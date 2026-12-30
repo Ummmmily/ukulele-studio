@@ -15,16 +15,22 @@ function openSection(section) {
   menu.innerHTML = songs ? "<b>曲目</b>" : "<b>练习清单</b>";
   for (const item of catalog[section]) {
     const button = document.createElement("button");
-    button.innerHTML =
-      item.title +
-      "<small><i>" +
-      "●".repeat(item.level) +
-      "○".repeat(3 - item.level) +
-      "</i>　" +
-      ["", "入门", "初级", "进阶"][item.level] +
-      " · " +
-      item.bpm +
-      " BPM</small>";
+    button.innerHTML = item.key
+      ? item.title +
+        "<small>" +
+        item.artist +
+        " · " +
+        scoreStatus(item) +
+        "</small>"
+      : item.title +
+        "<small><i>" +
+        "●".repeat(item.level) +
+        "○".repeat(3 - item.level) +
+        "</i>　" +
+        ["", "入门", "初级", "进阶"][item.level] +
+        " · " +
+        item.bpm +
+        " BPM</small>";
     button.onclick = () => choose(item, button);
     menu.append(button);
   }
@@ -34,6 +40,13 @@ function choose(item, button) {
   menu
     .querySelectorAll("button")
     .forEach((el) => el.classList.toggle("on", el === button));
+  stop();
+  $("score").replaceChildren();
+  document.querySelector("footer").hidden = !!item.key;
+  if (item.key) return openScore(item, button);
+  loadLesson(item);
+}
+function loadLesson(item) {
   lesson = item;
   steps = item.picking || item.lines || item.chords.map((chord) => ({ chord }));
   speed.value = item.bpm;
@@ -51,7 +64,9 @@ function move(delta) {
 }
 function renderStep(step, index) {
   let content;
-  if (step.string)
+  if (step.custom)
+    content = "<b>" + step.chord + "</b>" + safeText(step.caption);
+  else if (step.string)
     content =
       "<b>" +
       step.string +

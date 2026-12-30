@@ -13,7 +13,7 @@
 | [单弦爬格子](exercises/single-string.js) | picking 列出弦号和品位，0 品为空弦 |
 | [分解和弦](exercises/c-arpeggio.js) | holdChord 指定左手保持的和弦 |
 | [换和弦](exercises/c-am.js) | chords 决定顺序，beats 是每步拍数 |
-| [弹唱](songs/passing-wind.js) | lines 每段一个和弦，四字四拍，notes 为可选简谱，firstBeatOnly 表示只在第一拍扫弦 |
+| 弹唱练习 | 歌曲条目由唯一 key、歌名、歌手、练习速度和拍数定义。个人谱按 key 保存在当前浏览器。 |
 
 ## 通用代码
 
@@ -22,3 +22,5 @@
 - `js/player.js` 控制节拍声、计时和循环。
 - `js/app.js` 连接菜单、练习步骤和指法提示。
 - `styles/main.css` 管理页面和移动端布局。
+
+歌曲条目支持空格分隔的和弦，或每行一个和弦加提示词。js/score.js 处理本地存储和校验。
