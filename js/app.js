@@ -52,10 +52,20 @@ function move(delta) {
 function renderStep(step, index) {
   let content;
   if (step.string)
-    content = "<b>" + step.fret + "</b><small>" + step.string + "弦</small>";
+    content =
+      "<b>" +
+      step.string +
+      "弦 · " +
+      (step.fret ? step.fret + "品" : "空弦") +
+      "</b><small>" +
+      (lesson.holdChord ? "保持 " + lesson.holdChord : names[step.fret]) +
+      "</small>";
   else {
     content = "<b>" + step.chord + "</b>";
-    if (step.lyrics)
+    if (step.phrase)
+      content +=
+        step.prefix + "<u>" + step.phrase[0] + "</u>" + step.phrase.slice(1);
+    else if (step.lyrics)
       content += Array.from(step.lyrics, (char, i) => {
         const active = index === pos && beat === i;
         return (
@@ -86,12 +96,14 @@ function draw() {
     ? chords[chord]
     : [4, 3, 2, 1].map((n) => (n === step.string ? step.fret : 0)).join("");
   const hand = chord ? fingers[chord] : frets;
-  const description =
-    Array.from(frets, (k, i) =>
-      +k ? names[hand[i]] + "按 " + (4 - i) + " 弦 " + k + " 品" : "",
-    )
-      .filter(Boolean)
-      .join("<br>") || "左手放松，不按弦";
+  const climb = step.string && !chord;
+  const description = climb
+    ? climbingCue(step, steps[pos - 1])
+    : Array.from(frets, (k, i) =>
+        +k ? names[hand[i]] + "按 " + (4 - i) + " 弦 " + k + " 品" : "",
+      )
+        .filter(Boolean)
+        .join("<br>") || "左手放松，不按弦";
   const heading = step.string
     ? step.string + " 弦 · " + (step.fret ? step.fret + " 品" : "空弦")
     : chord + " 和弦";
@@ -100,9 +112,11 @@ function draw() {
       chord +
       " · " +
       ["", "中指", "食指", "拇指", "拇指"][step.string] +
-      "拨弦"
+      "拨第" +
+      step.string +
+      "弦"
     : step.string
-      ? "拇指拨弦"
+      ? "右手拇指拨第" + step.string + "弦"
       : lesson.firstBeatOnly && beat
         ? "保持余音"
         : "↓ 向下扫弦";
@@ -118,7 +132,7 @@ function draw() {
     "</h2><p>" +
     lesson.tip +
     '</p><div class="focus">' +
-    board(frets, hand, !!step.string, step.string) +
+    board(frets, hand, climb, step.string) +
     "<div><strong>" +
     heading +
     "</strong><p>" +
@@ -126,7 +140,9 @@ function draw() {
     "</p><b>" +
     action +
     "</b></div></div>";
-  const columns = lesson.lines ? 2 : 8;
+  if (climb)
+    html += "<small>实心为当前按指　描边为保留手指　▲ 为拨弦位置</small>";
+  const columns = lesson.lines ? 2 : step.string ? 4 : 8;
   for (let j = 0; j < steps.length; j += columns)
     html +=
       '<div class="line">' +
@@ -140,7 +156,9 @@ function draw() {
     html +
     "<p>" +
     (step.string
-      ? "上排数字是品位，0 表示空弦。横图最上方是 1 弦。"
+      ? climb
+        ? connection(step)
+        : "左手保持 C 和弦，右手只拨 ▲ 标出的弦。"
       : "下一和弦　" + (next?.chord || "结束")) +
     "</p>";
 }

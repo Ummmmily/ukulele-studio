@@ -6,45 +6,32 @@
   /><title>四弦小岛 · Ukulele</title>
   <link rel="stylesheet" href="styles/main.css" />
   <header>
-    <strong>♫　四弦小岛</strong>
+    <strong>四弦小岛</strong>
     <nav>
       <button onclick="openSection('exercises')">基础练习</button
       ><button onclick="openSection('songs')">弹唱片段</button>
     </nav>
     <small>UKULELE　/　G C E A</small>
   </header>
-  <section>
-    <svg viewBox="0 0 410 150">
-      <circle cx="245" cy="73" r="52" fill="#ffb273" />
-      <path fill="#74b6a6" d="M0 150Q80 67 170 106T410 71V150" />
-      <path fill="#388e85" d="M55 150Q178 85 260 119T410 96V150" />
-      <path fill="#ffdda6" d="M186 150Q275 100 410 128V150" />
-      <g transform="translate(274 101) rotate(32)">
-        <path
-          fill="#d56a3d"
-          stroke="#954526"
-          stroke-width="3"
-          d="M0 38C-43 38 -38 7 -24 -6C-16 -16 -38 -38 0 -40C38 -38 16 -16 24 -6C38 7 43 38 0 38"
-        />
-        <circle r="14" fill="#ffe1aa" />
-        <circle r="11" fill="#492f27" />
-        <path stroke="#57382a" stroke-width="15" d="M0 -14V-95" />
-        <rect x="-11" y="-119" width="22" height="30" rx="5" fill="#a65431" />
-        <path stroke="#462e26" stroke-width="6" d="M-15 21H15" />
-        <path stroke="#fff1cf" d="M-5 21V-106M-2 21V-106M2 21V-106M5 21V-106" />
-      </g>
-      <path
-        fill="none"
-        stroke="#245953"
-        stroke-width="3"
-        d="M106 41q9 -3 14 6q2 -9 14 -10M151 23q7 -2 11 5q2 -7 11 -8"
-      />
-    </svg>
-    <div id="hero"></div>
-  </section>
+  <section id="hero"></section>
   <main>
     <aside id="menu"></aside>
     <article>
+      <details class="guide">
+        <summary>第一次拿琴？从这里看懂指板</summary>
+        <p>
+          右手弹琴时，琴头朝左。靠脸的是 4 弦 G，靠地面的是 1 弦
+          A。把琴头想象成朝上，最右边就是 1 弦。
+        </p>
+        <p>
+          从琴头往琴身数，第一格是 1
+          品。左手指尖靠近格子下边的金属条，别压在金属条上。右手拇指轻轻拨过一根弦就停。
+        </p>
+        <p>
+          食、中、无、小分别代表食指、中指、无名指和小指。○ 为空弦，▲
+          标记单独拨响的弦。扫弦时从 4 弦扫向 1 弦。
+        </p>
+      </details>
       <div id="stage"></div>
       <footer>
         <button onclick="move(-1)" aria-label="上一步">◀</button
@@ -66,8 +53,8 @@
         <summary>常用和弦速查 · 点图练习</summary>
         <div id="bank" class="row"></div>
         <p>
-          琴头朝上，从左到右是 4、3、2、1 弦。○ 为空弦，圆点内是左手指号。1
-          食指　2 中指　3 无名指　4 小指。
+          左起 4 弦 G、3 弦 C、2 弦 E、1 弦 A。○
+          表示不按也要弹响。食、中、无、小是左手指名。
         </p>
       </details>
     </article>
