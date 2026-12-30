@@ -1,4 +1,4 @@
-# 四弦小岛 · ukulele-study
+# Ukulele Studio
 
 下载整个仓库并解压，双击 `index.html` 即可离线练习。无需安装依赖或启动服务器。请保留目录结构。
 

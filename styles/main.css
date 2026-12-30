@@ -1,7 +1,7 @@
 :root {
-  --paper: #faf8f2;
-  --red: #962e25;
-  --rule: #d6d0c5;
+  --paper: #ffffff;
+  --accent: #1546a0;
+  --rule: #dce0e6;
 }
 * {
   box-sizing: border-box;
@@ -11,7 +11,7 @@ body {
   max-width: 1080px;
   padding: 0 30px 60px;
   background: var(--paper);
-  color: #272522;
+  color: #22252a;
   font:
     15px/1.65 system-ui,
     sans-serif;
@@ -26,8 +26,8 @@ button {
 }
 button:hover,
 summary:hover {
-  color: var(--red);
-  background: #eeeae1;
+  color: var(--accent);
+  background: #f5f6f8;
 }
 header,
 nav,
@@ -41,22 +41,22 @@ section {
 }
 header {
   justify-content: space-between;
-  border-bottom: 3px double;
+  border-bottom: 1px solid var(--rule);
   padding: 20px 0;
 }
 strong,
 h1,
 h2 {
-  font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  font-family: system-ui, "PingFang SC", sans-serif;
   font-size: 26px;
   margin: 0;
-  letter-spacing: 0.035em;
+  letter-spacing: 0.01em;
 }
 header small {
   letter-spacing: 2px;
 }
 nav .on {
-  color: var(--red);
+  color: var(--accent);
   box-shadow: inset 0 -2px;
 }
 section {
@@ -68,7 +68,7 @@ h1 {
 small,
 p {
   font-size: 14px;
-  color: #635e56;
+  color: #565e69;
   margin: 4px 0;
 }
 main {
@@ -101,15 +101,15 @@ aside small {
 }
 i {
   font-style: normal;
-  color: var(--red);
+  color: #68717e;
   letter-spacing: 2px;
 }
 aside .on {
-  color: var(--red);
+  color: var(--accent);
   font-weight: bold;
   border-left: 3px solid;
   padding-left: 12px;
-  background: #f0ece3;
+  background: transparent;
 }
 details {
   padding: 14px 0;
@@ -145,10 +145,10 @@ summary {
   margin: 12px 0;
 }
 .focus b,
-.line b,
+.line .on b,
 .active,
 u {
-  color: var(--red);
+  color: var(--accent);
 }
 .line {
   display: flex;
@@ -163,8 +163,8 @@ u {
   border-right: 1px solid var(--rule);
 }
 .line .on {
-  background: #eee2d9;
-  box-shadow: inset 0 -3px var(--red);
+  background: #edf3ff;
+  box-shadow: inset 0 -3px var(--accent);
 }
 .line b {
   display: block;
@@ -185,12 +185,12 @@ footer {
   gap: 8px;
 }
 #play {
-  background: #272522;
+  background: #22252a;
   color: white;
   border-radius: 3px;
 }
 input {
-  accent-color: var(--red);
+  accent-color: var(--accent);
   width: 98px;
 }
 input[type="checkbox"] {

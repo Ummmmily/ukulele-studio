@@ -9,7 +9,7 @@ function board(frets, hand, climb = false, pluck = 0) {
   let svg = label(108, 14, "↑ 琴头", 12) + label(108, 262, "琴身 ↓", 12);
   for (let i = 0; i <= 4; i++) {
     const y = 65 + i * 40;
-    svg += `<path d="M48 ${y}h120" stroke="#736e66" stroke-width="${i ? 1 : 5}"/>`;
+    svg += `<path d="M48 ${y}h120" stroke="#848b94" stroke-width="${i ? 1 : 5}"/>`;
     if (i) svg += label(19, y - 15, i + "品", 13);
   }
   for (let i = 0; i < 4; i++) {
@@ -21,24 +21,24 @@ function board(frets, hand, climb = false, pluck = 0) {
       36,
       4 - i + "弦",
       14,
-      selected ? "var(--red)" : "currentColor",
+      selected ? "var(--accent)" : "currentColor",
     );
     svg += label(x, 56, "GCEA"[i], 14);
-    svg += `<path d="M${x} 65v160" stroke="${selected ? "var(--red)" : "#423d37"}" stroke-width="${selected ? 3 : 1.6}"/>`;
+    svg += `<path d="M${x} 65v160" stroke="${selected ? "var(--accent)" : "#333941"}" stroke-width="${selected ? 3 : 1.6}"/>`;
     if (!fret && (!pluck || selected)) svg += label(x, 94, "○", 17);
     for (let k = climb ? 1 : fret; k > 0 && k <= fret; k++) {
       const held = k < fret,
         y = 45 + k * 40;
-      svg += `<circle class="${held ? "held" : "pressed"}" cx="${x}" cy="${y}" r="15" stroke="var(--red)" stroke-width="1.8" fill="${held ? "var(--paper)" : "var(--red)"}"/>`;
+      svg += `<circle class="${held ? "held" : "pressed"}" cx="${x}" cy="${y}" r="15" stroke="var(--accent)" stroke-width="1.8" fill="${held ? "var(--paper)" : "var(--accent)"}"/>`;
       svg += label(
         x,
         y + 5,
         shortNames[climb ? k : hand[i]],
         16,
-        held ? "var(--red)" : "white",
+        held ? "var(--accent)" : "white",
       );
     }
-    if (selected) svg += label(x, 242, "▲", 13, "var(--red)");
+    if (selected) svg += label(x, 242, "▲", 13, "var(--accent)");
   }
   return (
     '<svg viewBox="0 0 204 270" text-anchor="middle" aria-label="琴头朝上，左起四弦到一弦">' +
