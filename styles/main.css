@@ -1,0 +1,300 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  background: #f8f7ef;
+  color: #193f3b;
+  font:
+    15px/1.6 system-ui,
+    sans-serif;
+  max-width: 1110px;
+  padding: 0 24px 44px;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  padding: 9px 14px;
+}
+button:hover {
+  background: #e5f0e8;
+}
+header,
+nav,
+.row,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+  padding: 21px 0;
+}
+strong {
+  font-size: 21px;
+}
+small,
+p {
+  color: #57736d;
+  font-size: 13px;
+}
+nav {
+  background: #ecece2;
+  border-radius: 15px;
+  padding: 4px;
+}
+nav .on {
+  background: white;
+  box-shadow: 0 2px 5px #213e3312;
+  font-weight: bold;
+}
+section {
+  background: #cfe9df;
+  border-radius: 23px;
+  padding: 24px 32px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+section svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+}
+h1,
+h2,
+p {
+  margin: 4px 0;
+}
+h1 {
+  font-size: 29px;
+}
+section div {
+  position: relative;
+}
+main {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+}
+article,
+aside {
+  background: #fffefa;
+  border: 1px solid #e4e6dc;
+  border-radius: 21px;
+  padding: 22px;
+  min-width: 0;
+}
+aside {
+  padding: 14px;
+  height: fit-content;
+}
+aside button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin: 5px 0;
+  padding: 12px;
+  font-weight: 600;
+}
+aside small {
+  display: block;
+  font-weight: 400;
+  margin-top: 4px;
+}
+aside .on {
+  background: #def0e8;
+}
+aside b {
+  padding: 10px;
+  display: block;
+}
+i {
+  font-style: normal;
+  color: #c65432;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.focus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7%;
+  background: #f6f5eb;
+  border-radius: 18px;
+  margin: 18px 0;
+  padding: 14px;
+}
+.focus svg {
+  width: 44%;
+  max-width: 280px;
+  max-height: 175px;
+}
+.focus strong {
+  font-size: 26px;
+}
+.focus div {
+  flex: 1;
+}
+.line {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  margin: 5px 0;
+}
+.line button {
+  flex: 1;
+  padding: 6px 2px;
+  background: #f4f6f1;
+  min-width: 30px;
+}
+.line .on,
+.lyrics .on {
+  background: #ffdfc8;
+  color: #933a1b;
+}
+.line b,
+.lyrics b {
+  display: block;
+  color: #bd4f2e;
+}
+.lyrics button {
+  padding: 4px 2px;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+.lyrics b {
+  text-align: left;
+  font-size: 14px;
+}
+.lyrics u {
+  text-decoration-color: #e97149;
+  text-underline-offset: 5px;
+}
+.lyrics {
+  line-height: 1.45;
+  margin: 8px 0;
+}
+.lyrics > div {
+  margin: 6px 0;
+}
+footer {
+  border-top: 1px solid #e3e7df;
+  padding-top: 16px;
+  margin-top: 18px;
+}
+footer button,
+select {
+  background: #eff2eb;
+}
+#play,
+#play:hover {
+  background: #136456;
+  color: white;
+}
+input {
+  accent-color: #136456;
+  width: 100px;
+}
+details {
+  margin-top: 16px;
+}
+summary {
+  cursor: pointer;
+}
+#bank button {
+  padding: 6px;
+  width: 80px;
+}
+#bank svg {
+  width: 100%;
+}
+label {
+  font-size: 13px;
+}
+input[type="checkbox"] {
+  width: auto;
+}
+@media (max-width: 760px) {
+  body {
+    padding: 0 12px 30px;
+  }
+  main {
+    display: block;
+  }
+  aside {
+    display: flex;
+    overflow: auto;
+    margin-bottom: 12px;
+    padding: 4px;
+  }
+  aside b,
+  header small {
+    display: none;
+  }
+  aside button {
+    min-width: max-content;
+    margin: 0;
+    padding: 8px 12px;
+  }
+  article {
+    padding: 15px;
+  }
+  section {
+    padding: 15px;
+  }
+  section svg {
+    right: -55px;
+    height: 76%;
+  }
+  section p {
+    max-width: 62%;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  header {
+    padding: 12px 0;
+  }
+  nav {
+    gap: 0;
+  }
+  nav button {
+    padding: 7px;
+    font-size: 14px;
+  }
+  strong {
+    font-size: 17px;
+  }
+  .lyrics button {
+    font-size: 16px;
+  }
+  .focus {
+    gap: 10px;
+    padding: 8px;
+  }
+  .focus strong {
+    font-size: 21px;
+  }
+  footer {
+    gap: 6px;
+  }
+  footer button {
+    padding: 9px;
+  }
+}
+.syllable {
+  display: inline-grid;
+  width: 23%;
+}
+.syllable .active {
+  color: #c33;
+}
