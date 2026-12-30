@@ -2,13 +2,21 @@
 const rate = 24000,
   samples = new Map();
 let ringing;
-function sample(chord, direction) {
-  const key = chord + direction;
+function sample(chord, direction, note = null) {
+  const key = note
+    ? "note:" + note.string + ":" + note.fret
+    : chord + direction;
   if (samples.has(key)) return samples.get(key);
   const data = new Float32Array(rate * 1.6);
-  Array.from(chords[chord]).forEach((f, i) => {
+  Array.from(note ? "0000" : chords[chord]).forEach((f, i) => {
+    if (note) {
+      if (i !== 4 - note.string) return;
+      f = note.fret;
+    }
     const hz = 440 * 2 ** (([67, 60, 64, 69][i] + Number(f) - 69) / 12);
-    const start = Math.round(rate * 0.018 * (direction === "↓" ? i : 3 - i));
+    const start = note
+      ? 0
+      : Math.round(rate * 0.018 * (direction === "↓" ? i : 3 - i));
     for (let j = start; j < data.length; j++) {
       const t = (j - start) / rate,
         p = t * 2 * Math.PI * hz;
@@ -18,7 +26,7 @@ function sample(chord, direction) {
         0.21 * Math.sin(3.005 * p) * Math.exp(-7 * t) +
         0.13 * Math.sin(4 * p) * Math.exp(-14 * t);
       data[j] +=
-        0.145 *
+        (note?.string ? 0.36 : 0.145) *
         body *
         Math.min(1, t * 320) *
         Math.exp(-4.3 * t) *
@@ -40,10 +48,10 @@ function quiet() {
   source.stop(ctx.currentTime + 0.05);
   ringing = null;
 }
-function strum(chord, direction) {
+function strum(chord, direction, note = null) {
   if (!ctx || direction === "—") return;
   quiet();
-  const data = sample(chord, direction),
+  const data = sample(chord, direction, note),
     source = ctx.createBufferSource(),
     gain = ctx.createGain();
   source.buffer = ctx.createBuffer(1, data.length, rate);

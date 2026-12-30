@@ -8,7 +8,20 @@ function openSection(section) {
   const songs = section === "songs";
   document
     .querySelectorAll("nav button")
-    .forEach((el, i) => el.classList.toggle("on", Boolean(i) === songs));
+    .forEach((el, i) =>
+      el.classList.toggle(
+        "on",
+        ["exercises", "library", "songs"][i] === section,
+      ),
+    );
+  const library = section === "library";
+  menu.hidden = library;
+  document.querySelector("main").classList.toggle("library", library);
+  if (library) {
+    hero.innerHTML = "<h1>和弦库</h1><p>选一个和弦，听完再跟着扫弦。</p>";
+    chooseChord("C", false);
+    return;
+  }
   hero.innerHTML = songs
     ? "<h1>弹唱片段</h1><p>先练换和弦，再把歌声加进来。</p>"
     : "<h1>基础练习</h1><p>从一根弦开始，慢慢把每个音弹清楚。</p>";
@@ -44,6 +57,14 @@ function choose(item, button) {
   document.querySelector("#editor")?.remove();
   stage.after(document.querySelector("footer"));
   songMode(item);
+  $("compare").replaceChildren();
+  $("demo").hidden = !!(item.key || item.lines);
+  bank.closest("details").hidden = !item.library;
+  if (item.library) {
+    bank.closest("details").open = true;
+    document.querySelector(".guide").hidden = true;
+  }
+
   if (item.key || item.lines) sound.checked = false;
   else sound.checked = true;
   $("score").replaceChildren();
@@ -185,20 +206,55 @@ function draw() {
         : "左手保持 C 和弦，右手只拨 ▲ 标出的弦。"
       : "下一和弦　" + (next?.chord || "结束")) +
     "</p>";
+  const compare = $("compare");
+  compare.replaceChildren();
+  const listen = document.createElement("button");
+  listen.textContent = step.string ? "▷ 听当前单音" : "▷ 听当前和弦";
+  listen.onclick = () => preview(step);
+  compare.append(listen);
+  if (climb || lesson.holdChord) {
+    const related = climb ? matchingChords(step) : [lesson.holdChord];
+    if (related.length) {
+      const label = document.createElement("p");
+      label.textContent = climb
+        ? "同一按弦位置 · 点图对比完整和弦"
+        : "点图对比完整和弦";
+      compare.append(label);
+      const row = document.createElement("div");
+      row.className = "charts";
+      for (const c of related) {
+        const btn = document.createElement("button");
+        btn.innerHTML = c + board(chords[c], fingers[c]);
+        btn.onclick = () => preview({ chord: c });
+        row.append(btn);
+      }
+      compare.append(row);
+    }
+  }
 }
 for (const chord of Object.keys(chords)) {
   const button = document.createElement("button");
   button.innerHTML =
     "<b>" + chord + "</b>" + board(chords[chord], fingers[chord]);
-  button.onclick = () =>
-    choose({
-      title: chord + " 和弦",
-      bpm: 50,
-      beats: 4,
-      chords: [chord],
-      tip: "先从 4 弦到 1 弦分别拨响，再跟拍下扫。",
-    });
+  button.dataset.name = chord;
+  button.onclick = () => chooseChord(chord, true);
   bank.append(button);
+}
+function chooseChord(chord, listen) {
+  bank
+    .querySelectorAll("button")
+    .forEach((btn) =>
+      btn.classList.toggle("current", btn.dataset.name === chord),
+    );
+  choose({
+    library: true,
+    title: chord + " 和弦",
+    bpm: 50,
+    beats: 4,
+    chords: [chord],
+    tip: "先从 4 弦到 1 弦分别拨响，再跟拍下扫。",
+  });
+  if (listen) preview({ chord });
 }
 loop.onchange = draw;
 openSection("exercises");

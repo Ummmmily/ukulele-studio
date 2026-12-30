@@ -388,3 +388,34 @@ details input[type="file"] {
     gap: 4px;
   }
 }
+main.library {
+  display: block;
+}
+.library article {
+  display: flex;
+  flex-direction: column;
+}
+.library details {
+  order: -1;
+}
+.library #bank button {
+  max-width: 146px;
+}
+#demo,
+#compare > button {
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+}
+#compare:not(:empty) {
+  margin: 14px 0;
+}
+#compare p {
+  margin: 12px 0;
+}
+@media (max-width: 640px) {
+  nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

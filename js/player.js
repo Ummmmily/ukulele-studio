@@ -1,5 +1,27 @@
-let timer, ctx;
+let timer,
+  ctx,
+  demonstrating = false;
+function playStep(step) {
+  if (step.string) strum(null, "↓", step);
+  else strum(step.chord, "↓");
+}
+function preview(step) {
+  stop();
+  enableAudio();
+  playStep(step);
+}
+function demoOnce() {
+  if (demonstrating) return stop();
+  stop();
+  enableAudio();
+  pos = beat = 0;
+  demonstrating = true;
+  $("demo").textContent = "■ 停止试听";
+  tick();
+}
 function stop() {
+  demonstrating = false;
+  $("demo").textContent = "▷ 试听一遍";
   quiet();
   clearTimeout(timer);
   timer = null;
@@ -9,7 +31,8 @@ function tick() {
   draw();
   if (lesson.lines && $("backing").checked)
     strum(steps[pos].chord, strokes[pattern][beat]);
-  if (sound.checked && ctx) {
+  if (demonstrating) playStep(steps[pos]);
+  if (!demonstrating && sound.checked && ctx) {
     let o = ctx.createOscillator(),
       g = ctx.createGain();
     o.frequency.value = beat ? 650 : 980;
@@ -22,14 +45,16 @@ function tick() {
   timer = setTimeout(() => {
     if (++beat === lesson.beats) {
       beat = 0;
-      if (pos === steps.length - 1 && !loop.checked) return jump(0);
+      if (pos === steps.length - 1 && (demonstrating || !loop.checked))
+        return jump(0);
       pos = (pos + 1) % steps.length;
     }
     tick();
   }, 60000 / speed.value);
 }
 function toggle() {
-  if (timer) return stop();
+  if (demonstrating) stop();
+  else if (timer) return stop();
   voice.pause();
   if (window.AudioContext) {
     ctx ??= new AudioContext();

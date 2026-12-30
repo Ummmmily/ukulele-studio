@@ -27,7 +27,7 @@ function songMode(item) {
   recording.querySelector("input").value = "";
   recording.remove();
   document.querySelector(".guide").hidden = singing;
-  bank.closest("details").hidden = singing;
+
   if (singing) document.querySelector("article").append(recording);
   play.textContent = singing ? "▶ 试听伴奏" : "▶ 开始跟练";
 }

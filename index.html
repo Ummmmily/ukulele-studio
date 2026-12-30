@@ -9,6 +9,7 @@
     <strong>Ukulele Studio</strong>
     <nav>
       <button onclick="openSection('exercises')">基础练习</button
+      ><button onclick="openSection('library')">和弦库</button
       ><button onclick="openSection('songs')">弹唱片段</button>
     </nav>
     <a
@@ -41,6 +42,7 @@
       <div id="stage"></div>
       <footer>
         <button onclick="move(-1)" aria-label="上一步">◀</button
+        ><button id="demo" onclick="demoOnce()">▷ 试听一遍</button
         ><button id="play" onclick="toggle()">▶ 开始跟练</button
         ><button onclick="move(1)" aria-label="下一步">▶</button
         ><button onclick="jump(0)">重来</button
@@ -55,8 +57,9 @@
         ><label><input type="checkbox" id="loop" checked />循环</label
         ><label><input type="checkbox" id="sound" checked />节拍声</label>
       </footer>
+      <div id="compare"></div>
       <details open>
-        <summary>常用和弦速查 · 点图练习</summary>
+        <summary>点和弦图试听并练习</summary>
         <div id="bank" class="row"></div>
         <p>
           左起 4 弦 G、3 弦 C、2 弦 E、1 弦 A。○

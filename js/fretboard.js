@@ -81,11 +81,14 @@ function climbingCue(step, previous) {
     action + (fret > 1 ? "<br>保留" + names.slice(1, fret).join("、") : "")
   );
 }
-function connection(step) {
-  const { string, fret } = step;
-  const matches = Object.keys(chords).filter(
+function matchingChords({ string, fret }) {
+  return Object.keys(chords).filter(
     (c) => Number(chords[c][4 - string]) === fret,
   );
+}
+function connection(step) {
+  const { string, fret } = step;
+  const matches = matchingChords(step);
   if (!matches.length) return "这一拍练手指独立性。只拨标有 ▲ 的弦。";
   if (string === 1 && fret === 3)
     return "试试 C 和弦　暂停后松开食指和中指，保留无名指，向下扫响四根弦。";
@@ -94,6 +97,6 @@ function connection(step) {
   return (
     "相同位置也用于 " +
     matches.join("、") +
-    " 和弦。完整指法见下方速查图，所用手指可能不同。"
+    " 和弦。完整指法见下方对照图，所用手指可能不同。"
   );
 }
