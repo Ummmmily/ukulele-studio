@@ -41,16 +41,24 @@ function choose(item, button) {
     .querySelectorAll("button")
     .forEach((el) => el.classList.toggle("on", el === button));
   stop();
+  document.querySelector("#editor")?.remove();
+  stage.after(document.querySelector("footer"));
+  songMode(item);
+  if (item.key || item.lines) sound.checked = false;
+  else sound.checked = true;
   $("score").replaceChildren();
   document.querySelector("footer").hidden = !!item.key;
   if (item.key) return openScore(item, button);
   loadLesson(item);
 }
 function loadLesson(item) {
+  stage.after(document.querySelector("footer"));
   lesson = item;
   steps = item.picking || item.lines || item.chords.map((chord) => ({ chord }));
   speed.value = item.bpm;
   tempo.textContent = item.bpm + " BPM";
+  pos = beat = 0;
+  if (item.lines) buildSong();
   jump(0);
 }
 function jump(k) {
@@ -105,6 +113,7 @@ function renderStep(step, index) {
   );
 }
 function draw() {
+  if (lesson.lines) return highlightSong();
   const step = steps[pos],
     chord = lesson.holdChord || step.chord;
   const frets = chord

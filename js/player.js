@@ -1,11 +1,14 @@
 let timer, ctx;
 function stop() {
+  quiet();
   clearTimeout(timer);
   timer = null;
-  play.textContent = "▶ 开始跟练";
+  play.textContent = $("backing")?.checked ? "▶ 试听伴奏" : "▶ 开始跟练";
 }
 function tick() {
   draw();
+  if (lesson.lines && $("backing").checked)
+    strum(steps[pos].chord, strokes[pattern][beat]);
   if (sound.checked && ctx) {
     let o = ctx.createOscillator(),
       g = ctx.createGain();
@@ -27,6 +30,7 @@ function tick() {
 }
 function toggle() {
   if (timer) return stop();
+  voice.pause();
   if (window.AudioContext) {
     ctx ??= new AudioContext();
     ctx.resume();

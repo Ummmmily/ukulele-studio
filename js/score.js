@@ -49,7 +49,7 @@ function scoreStatus(item) {
   try {
     return levelFor(parseChart(readChart(item))) + " · 已存谱";
   } catch {
-    return "待贴谱";
+    return "教学与练习";
   }
 }
 function openScore(item, button) {
@@ -66,6 +66,19 @@ function openScore(item, button) {
   panel.querySelector("a").href =
     "https://www.youtube.com/results?search_query=" +
     encodeURIComponent(item.title + " " + item.artist + " 尤克里里 弹唱 教学");
+  if (item.tutorial) {
+    panel.querySelector("a").href = item.tutorial;
+    panel.querySelector("a").textContent = "观看尤克里里教学 ↗";
+  }
+  if (!readChart(item)) {
+    panel.querySelector("details").open = false;
+    panel.querySelector("details").before(
+      Object.assign(document.createElement("p"), {
+        textContent:
+          "这首歌暂无内置谱。添加和弦后可查看指法、选择节奏型并试听伴奏。",
+      }),
+    );
+  }
   const input = panel.querySelector("textarea"),
     details = panel.querySelector("details"),
     status = panel.querySelector("[role=status]");
@@ -83,7 +96,13 @@ function openScore(item, button) {
         }
       button.querySelector("small").textContent =
         item.artist + " · " + scoreStatus(item);
+      if (details.previousElementSibling?.textContent.startsWith("这首歌暂无"))
+        details.previousElementSibling.remove();
       details.open = false;
+      details.id = "editor";
+      document.querySelector("footer").closest("article").append(details);
+      details.querySelector("summary").textContent = "编辑我的和弦谱";
+      details.append(status);
       document.querySelector("footer").hidden = false;
       loadLesson({
         ...item,
