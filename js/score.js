@@ -68,7 +68,15 @@ function openScore(item, button) {
     encodeURIComponent(item.title + " " + item.artist + " 尤克里里 弹唱 教学");
   if (item.tutorial) {
     panel.querySelector("a").href = item.tutorial;
-    panel.querySelector("a").textContent = "观看尤克里里教学 ↗";
+    panel.querySelector("a").textContent =
+      item.tutorialLabel || "观看尤克里里教学 ↗";
+    const intro = panel.querySelector("p");
+    for (const video of item.videos || []) {
+      const link = panel.querySelector("a").cloneNode(false);
+      link.href = "https://www.youtube.com/watch?v=" + video.id;
+      link.textContent = video.label;
+      intro.append("　", link);
+    }
   }
   if (!readChart(item)) {
     panel.querySelector("details").open = false;
