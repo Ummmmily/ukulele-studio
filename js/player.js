@@ -25,19 +25,23 @@ function demoOnce(start = 0, end = steps.length) {
   tick();
 }
 function stop() {
+  if(rhythmOnly){
+    rhythmOnly=false;beat=rhythmOrigin;
+    if($("hearRhythm"))$("hearRhythm").textContent="▷ 节奏型试听";
+  }
   demonstrating = false;
   $("demo").textContent = "▷ 试听一遍";
   quiet();
   clearTimeout(timer);
   timer = null;
-  play.textContent = $("backing")?.checked ? "▶ 试听伴奏" : "▶ 开始跟练";
+  play.textContent = $("backing")?.checked ? "▶ 按谱试听" : "▶ 开始跟练";
 }
 function tick() {
   draw();
-  if (lesson.lines && $("backing").checked)
-    strum(steps[pos].chord, strokes[pattern][beat]);
+  if (lesson.lines && (rhythmOnly || $("backing").checked))
+    strum(steps[pos].chord, strokeAt(beat));
   if (demonstrating) playStep(steps[pos]);
-  if (!demonstrating && sound.checked && ctx) {
+  if (!rhythmOnly && !demonstrating && sound.checked && ctx) {
     let o = ctx.createOscillator(),
       g = ctx.createGain();
     o.frequency.value = beat ? 650 : 980;
@@ -48,7 +52,11 @@ function tick() {
     o.stop(ctx.currentTime + 0.07);
   }
   timer = setTimeout(() => {
-    if (++beat === lesson.beats) {
+    if (rhythmOnly) {
+      if (++beat >= strokes[pattern].length) {stop();highlightSong();return;}
+      tick();return;
+    }
+    if (++beat >= (lesson.lines ? durations[pos] : lesson.beats)) {
       if (demonstrating && pos + 1 >= demoEnd) return jump(demoStart);
       beat = 0;
       if (pos === steps.length - 1 && (demonstrating || !loop.checked))
@@ -56,10 +64,10 @@ function tick() {
       pos = (pos + 1) % steps.length;
     }
     tick();
-  }, 60000 / speed.value);
+  }, 60000 / speed.value * (lesson.lines && !rhythmOnly ? beatLength(pos,beat) : 1));
 }
 function toggle() {
-  if (demonstrating) stop();
+  if (demonstrating || rhythmOnly) stop();
   else if (timer) return stop();
   voice.pause();
   if (window.AudioContext) {

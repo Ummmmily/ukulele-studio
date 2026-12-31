@@ -62,8 +62,9 @@ function strum(chord, direction, note = null) {
   ringing = { gain, source };
 }
 function exportSong(status) {
+  const {events,time}=songEvents();
   const interval = (rate * 60) / Number(speed.value),
-    length = Math.ceil(interval * steps.length * 4);
+    length = Math.ceil(interval * time);
   if (length > rate * 900) {
     status.textContent = "超过 15 分钟，请分段导出。";
     return;
@@ -90,24 +91,14 @@ function exportSong(status) {
     [34, 16],
   ])
     data.setUint16(offset, v, true);
-  steps.forEach(({ chord }, i) =>
-    strokes[pattern].forEach((dir, k) => {
-      if (dir === "—") return;
-      const clip = sample(chord, dir),
-        start = Math.round((4 * i + k) * interval);
-      const n = Math.min(
-        clip.length,
-        length - start,
-        Math.floor(interval * (pattern === "slow" ? 2 : 1)),
-      );
-      for (let j = 0; j < n; j++)
-        data.setInt16(
-          44 + 2 * (start + j),
-          Math.round(clip[j] * 31000 * Math.min(1, (n - j) / 300)),
-          true,
-        );
-    }),
-  );
+  events.forEach(({chord,dir,time:startBeat},i)=>{
+    const clip=sample(chord,dir);
+    const start=Math.round(startBeat*interval);
+    const end=Math.round((events[i+1]?.time ?? time)*interval);
+    const n=Math.min(clip.length,end-start,length-start);
+    for(let j=0;j<n;j++) data.setInt16(44+2*(start+j),
+      Math.round(clip[j]*31000*Math.min(1,(n-j)/300)),true);
+  });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([data.buffer], { type: "audio/wav" }));
   a.download =
