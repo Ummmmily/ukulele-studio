@@ -42,6 +42,7 @@ function enableAudio() {
   ctx.resume();
 }
 function quiet() {
+  for (const string of voices.keys()) dampString(string);
   if (!ringing) return;
   const { gain, source } = ringing;
   gain.gain.setTargetAtTime(0, ctx.currentTime, 0.008);
@@ -119,4 +120,33 @@ function exportSong(status) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
   status.textContent = "已生成一遍伴奏 · " + speed.value + " BPM";
+}
+
+// Let different strings ring together while damping a string before its next attack.
+const voices = new Map();
+function dampString(string) {
+  const voice = voices.get(string);
+  if (!voice) return;
+  voice.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.008);
+  voice.source.stop(ctx.currentTime + 0.05);
+  voices.delete(string);
+}
+function pluckTogether(step) {
+  if (!ctx) return;
+  step.notes.forEach((note, i) => {
+    dampString(note.string);
+    const data = sample(null, "↓", note);
+    const source = ctx.createBufferSource(),
+      gain = ctx.createGain();
+    source.buffer = ctx.createBuffer(1, data.length, rate);
+    source.buffer.copyToChannel(data, 0);
+    gain.gain.value = i ? 0.43 : step.accent ? 1 : 0.65;
+    source.connect(gain).connect(ctx.destination);
+    source.onended = () => {
+      if (voices.get(note.string)?.source === source)
+        voices.delete(note.string);
+    };
+    voices.set(note.string, { source, gain });
+    source.start(ctx.currentTime + (step.notes.length - i - 1) * 0.009);
+  });
 }

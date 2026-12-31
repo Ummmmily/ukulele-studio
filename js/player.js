@@ -2,6 +2,7 @@ let timer,
   ctx,
   demonstrating = false;
 function playStep(step) {
+  if (step.notes) return pluckTogether(step);
   if (step.string) strum(null, "↓", step);
   else strum(step.chord, "↓");
 }

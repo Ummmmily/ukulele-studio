@@ -37,7 +37,7 @@ function board(frets, hand, climb = false, pluck = 0, offset = 0) {
   for (let i = 0; i < 4; i++) {
     const x = 48 + i * 40,
       fret = Number(frets[i]),
-      selected = pluck === 4 - i;
+      selected = Array.isArray(pluck) ? pluck.includes(4 - i) : pluck === 4 - i;
     svg += label(
       x,
       36,

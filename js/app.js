@@ -81,6 +81,7 @@ function loadLesson(item) {
   speed.value = item.bpm;
   tempo.textContent = item.bpm + " BPM";
   pos = beat = 0;
+  if (item.layered) stage.replaceChildren();
   if (item.lines) buildSong();
   jump(0);
 }
