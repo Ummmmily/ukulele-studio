@@ -349,23 +349,51 @@ select {
   font-size: 23px;
 }
 .sheet > div {
-  align-items: baseline;
-  gap: 0;
-  margin: 6px 0;
+  align-items: flex-start;
+  gap: 6px 0;
+  margin: 10px 0;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.7;
+  --chord-height: 1.55em;
+}
+.sheet .cue {
+  display: inline-flex;
+  align-items: flex-start;
+  max-width: 100%;
+}
+.sheet .lead {
+  flex: none;
+  padding-top: var(--chord-height);
+  white-space: pre;
 }
 .sheet button {
-  display: inline-flex;
-  align-items: end;
-  font-size: 19px;
+  display: grid;
+  grid-template-rows: var(--chord-height) auto;
+  align-items: start;
+  font: inherit;
   text-align: left;
-  padding: 5px 8px;
-  max-width: 100%;
+  padding: 0;
+  border-radius: 0;
+  min-width: 1.4em;
   overflow-wrap: anywhere;
 }
 .sheet b {
-  display: block;
-  font-size: 16px;
+  width: 1em;
+  text-align: center;
+  white-space: nowrap;
+  font-size: inherit;
+  line-height: 1.55;
   color: var(--accent);
+  justify-self: start;
+  display: flex;
+  justify-content: center;
+}
+.sheet button > span {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+.sheet u {
+  text-underline-offset: 0.17em;
 }
 .extras button {
   color: var(--accent);
@@ -380,10 +408,7 @@ details input[type="file"] {
   .charts button {
     width: calc(33.33% - 6px);
   }
-  .sheet button {
-    font-size: 17px;
-    padding: 4px;
-  }
+
   .charts {
     gap: 4px;
   }

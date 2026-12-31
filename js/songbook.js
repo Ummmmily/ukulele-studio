@@ -100,9 +100,16 @@ function buildSong() {
     const text = s.phrase || s.caption || "·";
     const mark = document.createElement("u");
     mark.textContent = Array.from(text)[0];
-    part.append(symbol, mark, Array.from(text).slice(1).join(""));
-    el.append(prefix, part);
-    row.append(el);
+    const group = document.createElement("span");
+    group.className = "cue";
+    if (s.prefix) {
+      prefix.className = "lead";
+      group.append(prefix);
+    }
+    part.append(mark, Array.from(text).slice(1).join(""));
+    el.append(symbol, part);
+    group.append(el);
+    row.append(group);
   });
   rhythm();
 }
