@@ -419,3 +419,56 @@ main.library {
     justify-content: space-between;
   }
 }
+.tabrow,
+.strings {
+  display: flex;
+}
+.tabbar {
+  flex: 1;
+  min-width: 0;
+}
+.tabbar > button {
+  font-size: 14px;
+  color: var(--accent);
+}
+.strings {
+  border-right: 2px solid #68717e;
+}
+.strings small {
+  width: 32px;
+  text-align: center;
+  line-height: 26px;
+  margin: 0;
+  font-size: 12px;
+}
+.strings button {
+  display: grid;
+  grid-template-rows: repeat(4, 26px);
+  padding: 0;
+  flex: 1;
+  place-items: center;
+  background-image: repeating-linear-gradient(
+    transparent 0 12px,
+    #838a95 12px 13px,
+    transparent 13px 26px
+  );
+}
+.strings b {
+  background: white;
+  line-height: 22px;
+  width: 22px;
+}
+.strings .current b {
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+}
+@media (max-width: 640px) {
+  nav {
+    gap: 0;
+  }
+  nav button {
+    font-size: 14px;
+    padding: 6px 3px;
+  }
+}

@@ -1,1 +1,1 @@
-const catalog = { exercises: [], songs: [] };
+const catalog = { fingerstyle: [], exercises: [], songs: [] };

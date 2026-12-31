@@ -11,7 +11,7 @@ function openSection(section) {
     .forEach((el, i) =>
       el.classList.toggle(
         "on",
-        ["exercises", "library", "songs"][i] === section,
+        ["exercises", "library", "songs", "fingerstyle"][i] === section,
       ),
     );
   const library = section === "library";
@@ -25,6 +25,8 @@ function openSection(section) {
   hero.innerHTML = songs
     ? "<h1>弹唱片段</h1><p>先练换和弦，再把歌声加进来。</p>"
     : "<h1>基础练习</h1><p>从一根弦开始，慢慢把每个音弹清楚。</p>";
+  if (section === "fingerstyle")
+    hero.innerHTML = "<h1>指弹片段</h1><p>先听四拍，再跟着四线谱逐音练习。</p>";
   menu.innerHTML = songs ? "<b>曲目</b>" : "<b>练习清单</b>";
   for (const item of catalog[section]) {
     const button = document.createElement("button");
@@ -134,6 +136,7 @@ function renderStep(step, index) {
   );
 }
 function draw() {
+  if (lesson.solo) return drawTab();
   if (lesson.lines) return highlightSong();
   const step = steps[pos],
     chord = lesson.holdChord || step.chord;

@@ -25,14 +25,14 @@ const $ = (id) => document.getElementById(id),
   },
   names = ["空弦", "食指", "中指", "无名指", "小指"];
 const shortNames = ["", "食", "中", "无", "小"];
-function board(frets, hand, climb = false, pluck = 0) {
+function board(frets, hand, climb = false, pluck = 0, offset = 0) {
   const label = (x, y, text, size = 14, color = "currentColor") =>
     `<text x="${x}" y="${y}" font-size="${size}" fill="${color}">${text}</text>`;
   let svg = label(108, 14, "↑ 琴头", 12) + label(108, 262, "琴身 ↓", 12);
   for (let i = 0; i <= 4; i++) {
     const y = 65 + i * 40;
-    svg += `<path d="M48 ${y}h120" stroke="#848b94" stroke-width="${i ? 1 : 5}"/>`;
-    if (i) svg += label(19, y - 15, i + "品", 13);
+    svg += `<path d="M48 ${y}h120" stroke="#848b94" stroke-width="${i || offset ? 1 : 5}"/>`;
+    if (i) svg += label(19, y - 15, i + offset + "品", 13);
   }
   for (let i = 0; i < 4; i++) {
     const x = 48 + i * 40,
@@ -50,7 +50,7 @@ function board(frets, hand, climb = false, pluck = 0) {
     if (!fret && (!pluck || selected)) svg += label(x, 94, "○", 17);
     for (let k = climb ? 1 : fret; k > 0 && k <= fret; k++) {
       const held = k < fret,
-        y = 45 + k * 40;
+        y = 45 + (k - offset) * 40;
       svg += `<circle class="${held ? "held" : "pressed"}" cx="${x}" cy="${y}" r="15" stroke="var(--accent)" stroke-width="1.8" fill="${held ? "var(--paper)" : "var(--accent)"}"/>`;
       svg += label(
         x,

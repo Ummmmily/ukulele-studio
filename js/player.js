@@ -10,11 +10,15 @@ function preview(step) {
   enableAudio();
   playStep(step);
 }
-function demoOnce() {
+let demoEnd = 0,
+  demoStart = 0;
+function demoOnce(start = 0, end = steps.length) {
   if (demonstrating) return stop();
   stop();
   enableAudio();
-  pos = beat = 0;
+  demoStart = pos = start;
+  beat = 0;
+  demoEnd = end;
   demonstrating = true;
   $("demo").textContent = "■ 停止试听";
   tick();
@@ -44,6 +48,7 @@ function tick() {
   }
   timer = setTimeout(() => {
     if (++beat === lesson.beats) {
+      if (demonstrating && pos + 1 >= demoEnd) return jump(demoStart);
       beat = 0;
       if (pos === steps.length - 1 && (demonstrating || !loop.checked))
         return jump(0);
