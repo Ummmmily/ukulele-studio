@@ -45,12 +45,22 @@ function levelFor(lines) {
       ? "初级"
       : "入门";
 }
-function scoreStatus(item) {
-  try {
-    return levelFor(parseChart(readChart(item))) + " · 已存谱";
-  } catch {
-    return "教学与练习";
+function renderLevel(button, item, personalLines) {
+  const labels = ["未定级", "入门", "初级", "进阶"];
+  const source = personalLines ? item : item.chart || item;
+  let level = source.level || 0;
+  if (personalLines || (!level && item.key && !item.chart)) {
+    try {
+      level = labels.indexOf(levelFor(personalLines || parseChart(readChart(item))));
+    } catch {
+      level = 0;
+    }
   }
+  const meta = button.querySelector("small") || document.createElement("small");
+  const dots = document.createElement("i");
+  dots.textContent = "●".repeat(level) + "○".repeat(3 - level);
+  meta.replaceChildren(dots, "　" + labels[level] + " · " + source.bpm + " BPM");
+  button.append(meta);
 }
 function openScore(item, button) {
   stage.replaceChildren();
@@ -102,8 +112,7 @@ function openScore(item, button) {
         } catch {
           status.textContent = "浏览器未允许保存，本次仍可练习。";
         }
-      button.querySelector("small").textContent =
-        item.artist + " · " + scoreStatus(item);
+      renderLevel(button, item, lines);
       if (details.previousElementSibling?.textContent.startsWith("这首歌暂无"))
         details.previousElementSibling.remove();
       details.open = false;

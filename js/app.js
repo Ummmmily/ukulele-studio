@@ -30,22 +30,8 @@ function openSection(section) {
   menu.innerHTML = songs ? "<b>曲目</b>" : "<b>练习清单</b>";
   for (const item of catalog[section]) {
     const button = document.createElement("button");
-    button.innerHTML = item.key
-      ? item.title +
-        "<small>" +
-        item.artist +
-        " · " +
-        scoreStatus(item) +
-        "</small>"
-      : item.title +
-        "<small><i>" +
-        "●".repeat(item.level) +
-        "○".repeat(3 - item.level) +
-        "</i>　" +
-        ["", "入门", "初级", "进阶"][item.level] +
-        " · " +
-        item.bpm +
-        " BPM</small>";
+    button.textContent = item.title;
+    renderLevel(button, item);
     button.onclick = () => choose(item, button);
     menu.append(button);
   }
